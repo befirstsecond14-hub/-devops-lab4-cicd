@@ -81,6 +81,6 @@ jobs:
         if: env.DOCKERHUB_USERNAME != '' && env.DOCKERHUB_TOKEN != ''
         run: |
           SHORT_SHA=${GITHUB_SHA::7}
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/devops-lab-frontend:${SHORT_SHA} -t ${{ secrets.DOCKERHUB_USERNAME }}/devops-lab-frontend:stable .
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/devops-lab-frontend:${SHORT_SHA}
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/devops-lab-frontend:stable
+          docker build -t "${DOCKERHUB_USERNAME}/devops-lab-frontend:${SHORT_SHA}" -t "${DOCKERHUB_USERNAME}/devops-lab-frontend:stable" .
+          docker push "${DOCKERHUB_USERNAME}/devops-lab-frontend:${SHORT_SHA}"
+          docker push "${DOCKERHUB_USERNAME}/devops-lab-frontend:stable"
